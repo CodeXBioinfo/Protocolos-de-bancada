@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Protocolos de bancada</title>
+<meta name="claude:search" content="Guia de receitas de laboratório que recalcula as quantidades para o volume que você vai preparar. Traz o gel de SDS-PAGE por porcentagem, espessura e número de géis, tampões de corrida, transferência e amostra, géis de agarose, meios de cultura, antibióticos, soluções estoque e tampões de purificação. Tem calculadoras de massa a partir da molaridade, diluição e solução percentual, em modo claro ou escuro à escolha, e um mamute em pixel art.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a bench reference, warm and exact, matching RecuperaCalc and the SDS-PAGE log
+   IDEA the reagent bottle label and the recipe card taped above the bench
+   PICTURE the recipe itself: component rows with large scaled quantities, recalculated live
+   COLOUR one warm scale in two modes the reader picks: cream day (default) or deep brown night
+   TYPE Merriweather display + IBM Plex Sans text
+   LAYOUT laptop: list 320px left, recipe right, calculators in a row below; phone stacks recipe first */
+:root{color-scheme:light dark;--bg:light-dark(#faf5ed,#1a120d);--ink:light-dark(#3a2217,#f3e6d8);--mute:light-dark(#79604f,#b9a493);--main:light-dark(#7b4a33,#d79f7c);--head:light-dark(#eee2d0,#2c1b13);--gel:light-dark(#f4ecdf,#241811);--line:light-dark(#e2d4c0,#3d2a1f);--acc:light-dark(#a4492a,#f0966c);--card:light-dark(#fffdfa,#1f1510)}
+:root[data-pal=claro]{color-scheme:light;--bg:#faf5ed;--ink:#3a2217;--mute:#79604f;--main:#7b4a33;--head:#eee2d0;--gel:#f4ecdf;--line:#e2d4c0;--acc:#a4492a;--card:#fffdfa}
+:root[data-pal=escuro]{color-scheme:dark;--bg:#191009;--ink:#f3e6d8;--mute:#bda68f;--main:#d79f7c;--head:#2c1b12;--gel:#231810;--line:#422e21;--acc:#f0966c;--card:#1e1510}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.q{font-family:Merriweather,Georgia,serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h2{font-size:21px;font-weight:700}
+h3{font-size:16px;font-weight:700}
+.band{padding:clamp(20px,3vw,36px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;font-size:15px}
+button:hover{border-color:var(--main)}
+input,select{border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:16px;width:100%;height:44px;padding:0 10px}
+input.n{text-align:right;font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--main) 50%,transparent);outline-offset:1px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--head);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between}
+.brand{display:flex;gap:18px;align-items:center}
+.logo{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none}
+.logo a{color:var(--main);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.logo a:hover{text-decoration:underline}
+.logo svg{width:clamp(76px,9vw,108px);height:auto;shape-rendering:crispEdges;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px}
+.top h1{font-size:clamp(30px,4.4vw,46px);font-weight:900}
+.top p{margin:8px 0 0;color:var(--mute);max-width:58ch}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts .pri{background:var(--main);color:var(--bg);border-color:var(--main)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;border-radius:0;min-height:44px;padding:0 13px;font-size:14px;display:inline-flex;align-items:center;gap:7px;background:transparent}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--main);color:var(--bg)}
+.dot{width:13px;height:13px;border-radius:50%;border:1px solid rgba(0,0,0,.25);flex:none}
+.dot.cl{background:#faf1e2}.dot.es{background:#2b1810}
+</style>
+<header class="band top"><div class="wrap">
+  <div class="brand"><div class="logo"><svg id="mam" viewBox="0 0 31 20" aria-hidden="true"></svg><a href="https://github.com/CodeXBioinfo" target="_blank" rel="noopener">CodeXBioinfo</a></div>
+    <div><h1>Protocolos de bancada</h1><p>Receitas de tampões, meios, géis e soluções estoque, com as quantidades recalculadas para o volume que você vai preparar.</p></div></div>
+  <div class="acts"><div class="seg" id="pal" role="group" aria-label="Cor da página"><button type="button" data-p="claro" aria-pressed="true"><i class="dot cl"></i>Claro</button><button type="button" data-p="escuro" aria-pressed="false"><i class="dot es"></i>Escuro</button></div><button id="bCopy">Copiar receita</button><button id="bCsv">CSV</button><button id="bPdf" class="pri">PDF da receita</button></div>
+</div></header>
+
+<style>
+.main{display:grid;gap:22px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:980px){.main{grid-template-columns:320px minmax(0,1fr)}.nav{position:sticky;top:16px}}
+@media(max-width:979px){.rec{order:-1}}
+.pan{background:var(--gel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.nav input{margin-bottom:10px}
+.cat{font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.04em;margin:14px 0 6px}
+.cat:first-of-type{margin-top:4px}
+.nav ul{list-style:none;margin:0;padding:0}
+.nav li button{width:100%;text-align:left;min-height:40px;padding:7px 10px;border:0;background:transparent;border-radius:8px;font-weight:400;font-size:15px;line-height:1.3}
+.nav li button:hover{background:var(--card)}
+.nav li button[aria-current=true]{background:var(--main);color:var(--bg);font-weight:600}
+.none{color:var(--mute);font-size:14px;padding:8px 2px}
+.rh{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-start;justify-content:space-between;margin-bottom:6px}
+.rh p{margin:6px 0 0;color:var(--mute);max-width:62ch}
+.scale{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:16px 0;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.scale .f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.scale .f>span{font-size:13px;color:var(--mute)}
+.scale input,.scale select{height:42px}
+.scale .vv{width:110px}
+.scale .ss{width:132px}
+.pre{display:flex;gap:6px;flex-wrap:wrap}
+.pre button{min-height:42px;padding:0 12px;font-size:14px}
+.pre button[aria-pressed=true]{background:var(--main);color:var(--bg);border-color:var(--main)}
+.ct{width:100%;border-collapse:collapse}
+.ct th{text-align:left;font-size:13px;font-weight:500;color:var(--mute);padding:4px 8px}
+.ct th.r{text-align:right}
+.ct td{padding:11px 8px;border-top:1px solid var(--line);vertical-align:baseline}
+.ct th.tk,.ct td.tk{width:38px;padding-right:0}
+.ct tr.dat{cursor:pointer}
+.ct tr.dat td{background:var(--card)}
+.ct tr.alt td{background:color-mix(in srgb,var(--main) 10%,var(--card))}
+.ct tr.dat:hover td{background:color-mix(in srgb,var(--main) 15%,var(--card))}
+.ct tr.dat:focus-visible{outline:3px solid color-mix(in srgb,var(--main) 50%,transparent);outline-offset:-3px}
+.ct tr.grp td{padding-top:18px;border-top:0}
+.tick{display:block;width:22px;height:22px;border-radius:6px;border:2px solid color-mix(in srgb,var(--main) 45%,transparent);background:var(--bg)}
+.ct tr.done .tick{background:var(--main);border-color:var(--main);position:relative}
+.ct tr.done .tick::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid var(--card);border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+.ct tr.done td{color:var(--mute);text-decoration:line-through;text-decoration-thickness:1.5px}
+.ct tr.done td.tk{text-decoration:none}
+.ct tr.done td.q{font-weight:400}
+.tkbar{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;margin-top:10px}
+.tkhint,.tkbar2{margin:0;color:var(--mute);font-size:13px}
+.tkbar2{display:flex;gap:10px;align-items:center}
+.tkbar2[hidden]{display:none}
+.tkbar2 button{min-height:36px;font-size:13px;padding:0 10px}
+.ct td.q{text-align:right;font-size:21px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ct td.c{color:var(--mute);font-size:14px;text-align:right}
+.ct td.m{font-size:15px}
+.ct td.c:last-child{white-space:nowrap}
+.ct tr.fill td.q{color:var(--mute);font-weight:400;font-size:17px}
+.sub{font-size:13px;color:var(--mute);display:block}
+.steps{margin:0;padding-left:1.2em}
+.steps li{margin:6px 0}
+.box{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.box.haz{border-color:var(--acc);color:var(--acc)}
+.box b{font-family:Merriweather,Georgia,serif}
+.box.ref{font-size:13px;line-height:1.45}
+.box.ref ol{margin:6px 0 0;padding-left:1.1em}
+.box.ref li{margin:5px 0;color:var(--mute)}
+.box.ref a{color:var(--main);word-break:break-word}
+.two{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:16px}
+@media(min-width:760px){.two{grid-template-columns:1.15fr 1fr}}
+@media(max-width:600px){.pan{padding:14px}.ct td.q{font-size:19px}.ct th,.ct td{padding-left:4px;padding-right:4px}}
+</style>
+<main class="band"><div class="wrap main">
+  <nav class="pan nav" aria-label="Lista de protocolos">
+    <input id="q" type="search" placeholder="Buscar receita ou reagente" aria-label="Buscar receita ou reagente">
+    <div id="list"></div>
+  </nav>
+  <section class="rec pan" aria-label="Receita">
+    <div class="rh"><div><h2 id="rN"></h2><p id="rD"></p></div></div>
+    <div class="scale" id="scale"></div>
+    <table class="ct"><thead><tr><th class="tk"></th><th>Componente</th><th class="r">Quantidade</th><th class="r">Concentração final</th></tr></thead><tbody id="comp"></tbody></table>
+    <div class="tkbar"><p class="tkhint">Clique numa linha para marcar o que já pipetou.</p><p class="tkbar2" id="tkBar" hidden><span id="tkN"></span><button id="tkClr">Desmarcar tudo</button></p></div>
+    <div class="two">
+      <div><h3>Preparo</h3><ol class="steps" id="steps"></ol></div>
+      <div id="side"></div>
+    </div>
+  </section>
+</div></main>
+
+<style>
+.calcs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));align-items:start}
+.cal .g{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px 12px;align-items:center}
+.cal label{font-size:14px}
+.cal .out{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--main);color:var(--bg)}
+.cal .out span{display:block;font-size:13px;opacity:.85}
+.cal .out b{font-family:Merriweather,Georgia,serif;font-size:26px;font-weight:700;white-space:nowrap}
+.cal .eq{font-size:13px;color:var(--mute);margin:10px 0 0}
+.src{margin:10px 0 0;padding-left:1.1em;font-size:15px}
+.src li{margin:6px 0}
+.src a{color:var(--main)}
+.hintf{color:var(--mute);font-size:14px;margin:14px 0 0;max-width:86ch}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;transition:transform .25s;max-width:calc(100% - 32px);z-index:5}
+#toast.on{transform:translate(-50%,0);visibility:visible}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap calcs">
+  <div class="pan cal">
+    <h2>Massa a partir da molaridade</h2>
+    <div class="g" style="margin-top:12px">
+      <label for="cR">Reagente</label><select id="cR" style="grid-column:2/3;width:110px"></select>
+      <label for="cM">Massa molar (g/mol)</label><input id="cM" class="n" inputmode="decimal" value="121,14">
+      <label for="cC">Concentração</label><input id="cC" class="n" inputmode="decimal" value="1">
+      <label for="cU">Unidade</label><select id="cU"><option value="1">M</option><option value="0.001">mM</option><option value="0.000001">µM</option></select>
+      <label for="cV">Volume final (mL)</label><input id="cV" class="n" inputmode="decimal" value="100">
+    </div>
+    <div class="out"><span>Pese</span><b class="num" id="cO">—</b></div>
+    <p class="eq">m = C × V × MM. Para sais hidratados, use a massa molar do hidrato.</p>
+  </div>
+  <div class="pan cal">
+    <h2>Diluição de estoque</h2>
+    <div class="g" style="margin-top:12px">
+      <label for="d1">Concentração do estoque</label><input id="d1" class="n" inputmode="decimal" value="10">
+      <label for="d2">Concentração final</label><input id="d2" class="n" inputmode="decimal" value="1">
+      <label for="dv">Volume final (mL)</label><input id="dv" class="n" inputmode="decimal" value="1000">
+    </div>
+    <div class="out"><span>Estoque a pipetar</span><b class="num" id="dO">—</b></div>
+    <p class="eq" id="dE">As duas concentrações têm que estar na mesma unidade.</p>
+  </div>
+  <div class="pan cal">
+    <h2>Solução percentual</h2>
+    <div class="g" style="margin-top:12px">
+      <label for="pT">Tipo</label><select id="pT"><option value="m">% m/v (sólido)</option><option value="v">% v/v (líquido)</option></select>
+      <label for="pP">Porcentagem</label><input id="pP" class="n" inputmode="decimal" value="10">
+      <label for="pV">Volume final (mL)</label><input id="pV" class="n" inputmode="decimal" value="100">
+    </div>
+    <div class="out"><span id="pL">Pese</span><b class="num" id="pO">—</b></div>
+    <p class="eq">% m/v é grama por 100 mL. % v/v é mililitro por 100 mL.</p>
+  </div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><div class="pan">
+  <h2>Fontes gerais</h2>
+  <ul class="src">
+    <li>Green MR, Sambrook J. <i>Molecular Cloning: A Laboratory Manual</i>. 4ª ed. Cold Spring Harbor Laboratory Press; 2012.</li>
+    <li>Ausubel FM, Brent R, Kingston RE, et al. <i>Current Protocols in Molecular Biology</i>. John Wiley &amp; Sons.</li>
+    <li>Coligan JE, Dunn BM, Speicher DW, Wingfield PT. <i>Current Protocols in Protein Science</i>. John Wiley &amp; Sons.</li>
+    <li><i>Cold Spring Harbor Protocols</i>. <a href="https://cshprotocols.cshlp.org" target="_blank" rel="noopener">cshprotocols.cshlp.org</a></li>
+  </ul>
+  <p class="hintf">Cada receita traz a referência da fonte original no painel da direita. As quantidades foram conferidas contra essas fontes, mas confira contra o protocolo do seu laboratório e a ficha de segurança de cada reagente antes de preparar.</p>
+</div></div></section>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=s=>{s=String(s??'').trim().replace(/\s/g,'');if(!s)return NaN;if(s.includes(',')&&s.includes('.'))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(',','.');const n=Number(s);return Number.isFinite(n)?n:NaN};
+const F=(n,d=2)=>Number.isFinite(n)?n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const sig=n=>!Number.isFinite(n)?'—':n>=100?F(n,0):n>=10?F(n,1):n>=1?F(n,2):F(n,3);
+const AGUA='Água ultrapura';
+
+const R=[
+{id:'gel',rf:[["Laemmli UK. Cleavage of structural proteins during the assembly of the head of bacteriophage T4. Nature. 1970;227(5259):680-685.", "10.1038/227680a0"], ["Green MR, Sambrook J. Molecular Cloning: A Laboratory Manual. 4ª ed. Cold Spring Harbor Laboratory Press; 2012. Cap. 7.", ""], ["Schägger H. Tricine-SDS-PAGE. Nat Protoc. 2006;1(1):16-22.", "10.1038/nprot.2006.4"]],cat:'SDS-PAGE',n:'Gel de poliacrilamida',type:'gel',kw:'acrilamida bisacrilamida TEMED APS persulfato de amônio Tris SDS Laemmli resolução empilhamento isopropanol',
+ d:'Sistema descontínuo de Laemmli (Tris-glicina). As quantidades mudam com a porcentagem, a espessura e o número de géis.',
+ st:['Monte os vidros e confira se não vazam com um pouco de água.','Misture os componentes do gel de resolução, deixando APS e TEMED por último, e despeje até cerca de 1 cm abaixo do pente.','Cubra com uma camada fina de isopropanol ou água saturada em butanol e espere polimerizar, de 20 a 30 minutos.','Descarte a cobertura, lave com água e seque com papel.','Misture o gel de empilhamento, despeje sobre o resolutivo e encaixe o pente sem deixar bolhas.','Espere de 20 a 30 minutos. Retire o pente só na hora de aplicar as amostras e lave os poços com tampão de corrida.'],
+ nt:'APS e TEMED disparam a polimerização: acrescente os dois por último e despeje o gel em seguida. Prepare o APS 10 % na hora ou guarde em alíquotas a -20 °C.',
+ hz:'Acrilamida não polimerizada é neurotóxica e absorvida pela pele. Pese na capela, use luvas e óculos e descarte os restos como resíduo químico.'},
+
+{id:'run10',rf:[["Laemmli UK. Nature. 1970;227(5259):680-685.", "10.1038/227680a0"], ["Green MR, Sambrook J. Molecular Cloning. 4ª ed. CSHL Press; 2012. Apêndice 1.", ""]],cat:'SDS-PAGE',n:'Tampão de corrida Tris-glicina-SDS 10x',v:1000,
+ d:'Estoque 10x para eletroforese desnaturante. Use diluído a 1x.',
+ c:[['Tris base',30.3,'g','250 mM'],['Glicina',144,'g','1,92 M'],['SDS',10,'g','1 %'],[AGUA,0,'fill','']],
+ st:['Dissolva o Tris e a glicina em cerca de 800 mL de água.','Acrescente o SDS e misture devagar, sem agitar forte, para não espumar.','Complete até o volume final.'],
+ nt:'Não ajuste o pH. Diluído a 1x fica em torno de 8,3. Para 1 L de tampão 1x, use 100 mL do estoque e 900 mL de água. Guarde à temperatura ambiente; se precipitar no frio, aqueça a 37 °C e misture.'},
+
+{id:'sample4',rf:[["Laemmli UK. Nature. 1970;227(5259):680-685.", "10.1038/227680a0"]],cat:'SDS-PAGE',n:'Tampão de amostra Laemmli 4x',v:10,
+ d:'Tampão de aplicação. O redutor entra na hora do uso.',
+ c:[['Tris-HCl 1 M pH 6,8',2.5,'mL','250 mM'],['SDS',0.8,'g','8 %'],['Glicerol',4,'mL','40 %'],['Azul de bromofenol',0.004,'g','0,04 %'],[AGUA,0,'fill','']],
+ st:['Misture o Tris, o glicerol e o SDS.','Acrescente o azul de bromofenol e complete o volume.','Divida em alíquotas e guarde a -20 °C.','Na hora de usar, acrescente o redutor: 50 µL de β-mercaptoetanol para cada 1 mL de tampão 4x, ou 15,4 mg de DTT.'],
+ nt:'Com o redutor, a amostra é aquecida a 95 °C por 5 minutos. Para proteínas de membrana, aqueça a 70 °C por 10 minutos para evitar agregação.',
+ hz:'β-mercaptoetanol tem cheiro forte e é tóxico: manipule na capela.'},
+
+{id:'transf',rf:[["Towbin H, Staehelin T, Gordon J. Electrophoretic transfer of proteins from polyacrylamide gels to nitrocellulose sheets: procedure and some applications. Proc Natl Acad Sci USA. 1979;76(9):4350-4354.", "10.1073/pnas.76.9.4350"]],cat:'SDS-PAGE',n:'Tampão de transferência (Towbin) 1x',v:1000,
+ d:'Para transferência úmida de proteínas para nitrocelulose ou PVDF.',
+ c:[['Tris base',3.03,'g','25 mM'],['Glicina',14.4,'g','192 mM'],['Metanol',200,'mL','20 %'],[AGUA,0,'fill','']],
+ st:['Dissolva o Tris e a glicina em água.','Acrescente o metanol e complete o volume.','Gele antes de usar.'],
+ nt:'Não ajuste o pH. Para proteínas acima de 100 kDa, reduza o metanol para 10 % e acrescente SDS a 0,05 %. Para PVDF, molhe a membrana em metanol antes.',
+ hz:'Metanol é tóxico e inflamável. Prepare na capela.'},
+
+{id:'coom',rf:[["Fairbanks G, Steck TL, Wallach DFH. Electrophoretic analysis of the major polypeptides of the human erythrocyte membrane. Biochemistry. 1971;10(13):2606-2617.", ""], ["Neuhoff V, Arold N, Taube D, Ehrhardt W. Improved staining of proteins in polyacrylamide gels including isoelectric focusing gels with clear background at nanogram sensitivity using Coomassie Brilliant Blue G-250 and R-250. Electrophoresis. 1988;9(6):255-262.", ""]],cat:'Coloração',n:'Coomassie R-250 e descorante',v:1000,
+ d:'Coloração clássica, com sensibilidade de cerca de 50 ng por banda.',
+ c:[['Coomassie Brilliant Blue R-250',1,'g','0,1 %'],['Metanol',400,'mL','40 %'],['Ácido acético glacial',100,'mL','10 %'],[AGUA,0,'fill','']],
+ st:['Dissolva o corante no metanol.','Acrescente o ácido acético e a água.','Filtre em papel para tirar o corante não dissolvido.','Core o gel por 30 a 60 minutos sob agitação leve.','Descore com a mesma solução sem o corante, trocando algumas vezes, até o fundo ficar limpo.'],
+ nt:'O descorante é a mesma receita sem o Coomassie. Um papel-toalha dentro do recipiente absorve o corante e acelera a descoloração. A solução de coloração pode ser reutilizada algumas vezes.',
+ hz:'Metanol e ácido acético: prepare e use na capela.'},
+
+{id:'brad',rf:[["Bradford MM. A rapid and sensitive method for the quantitation of microgram quantities of protein utilizing the principle of protein-dye binding. Anal Biochem. 1976;72:248-254.", "10.1016/0003-2697(76)90527-3"]],cat:'Coloração',n:'Reagente de Bradford',v:1000,
+ d:'Dosagem de proteína total, faixa de 0,1 a 1,4 mg/mL no ensaio padrão.',
+ c:[['Coomassie Brilliant Blue G-250',0.1,'g','0,01 %'],['Etanol 95 %',50,'mL','5 %'],['Ácido fosfórico 85 %',100,'mL','10 %'],[AGUA,0,'fill','']],
+ st:['Dissolva o corante no etanol.','Acrescente o ácido fosfórico e depois a água.','Filtre e guarde em frasco âmbar a 4 °C.'],
+ nt:'Ensaio: 20 µL de amostra para 1 mL de reagente, 5 minutos à temperatura ambiente, leitura a 595 nm. Faça a curva padrão com BSA de 0 a 1 mg/mL no mesmo tampão da amostra. Detergentes acima de 0,1 % interferem.'},
+
+{id:'tae',rf:[["Green MR, Sambrook J. Molecular Cloning. 4ª ed. CSHL Press; 2012. Apêndice 1.", ""]],cat:'Eletroforese de DNA',n:'TAE 50x',v:1000,
+ d:'Estoque para gel de agarose. Use a 1x.',
+ c:[['Tris base',242,'g','2 M'],['Ácido acético glacial',57.1,'mL','1 M'],['EDTA 0,5 M pH 8,0',100,'mL','50 mM'],[AGUA,0,'fill','']],
+ st:['Dissolva o Tris em cerca de 700 mL de água.','Acrescente o ácido acético e o EDTA.','Complete o volume. O pH fica em torno de 8,5.'],
+ nt:'Para 1 L a 1x: 20 mL do estoque e 980 mL de água. TAE tem menos capacidade tamponante que TBE, mas é melhor para fragmentos grandes e para extrair DNA do gel.'},
+
+{id:'tbe',rf:[["Green MR, Sambrook J. Molecular Cloning. 4ª ed. CSHL Press; 2012. Apêndice 1.", ""]],cat:'Eletroforese de DNA',n:'TBE 10x',v:1000,
+ d:'Estoque para gel de agarose e poliacrilamida de DNA. Use a 0,5x ou 1x.',
+ c:[['Tris base',108,'g','890 mM'],['Ácido bórico',55,'g','890 mM'],['EDTA 0,5 M pH 8,0',40,'mL','20 mM'],[AGUA,0,'fill','']],
+ st:['Dissolva o Tris e o ácido bórico em água morna.','Acrescente o EDTA e complete o volume.'],
+ nt:'Separa melhor fragmentos pequenos, abaixo de 2 kb. Guarde à temperatura ambiente e descarte se aparecer precipitado.'},
+
+{id:'agar',rf:[["Aaij C, Borst P. The gel electrophoresis of DNA. Biochim Biophys Acta. 1972;269(2):192-200.", ""], ["Green MR, Sambrook J. Molecular Cloning. 4ª ed. CSHL Press; 2012. Cap. 2.", ""]],cat:'Eletroforese de DNA',n:'Gel de agarose',type:'agarose',kw:'agarose TAE TBE corante de DNA brometo de etídio SYBR GelRed',
+ d:'A porcentagem define a faixa de separação. Escolha pela faixa dos seus fragmentos.',
+ st:['Pese a agarose e acrescente o tampão diluído.','Derreta no micro-ondas em intervalos de 20 segundos, misturando entre eles, até não restar nenhum grânulo.','Deixe esfriar até cerca de 55 °C, acrescente o corante de DNA e misture.','Despeje na bandeja, encaixe o pente e espere de 20 a 30 minutos.'],
+ nt:'Corra de 5 a 8 V por centímetro entre os eletrodos. O tampão da cuba tem que ser o mesmo usado no gel.',
+ hz:'Agarose derretida ferve de uma vez e espirra. Use luva térmica e afrouxe a tampa do frasco.'},
+
+{id:'lb',rf:[["Bertani G. Studies on lysogenesis I: the mode of phage liberation by lysogenic Escherichia coli. J Bacteriol. 1951;62(3):293-300.", ""], ["Bertani G. Lysogeny at mid-twentieth century: P1, P2, and other experimental systems. J Bacteriol. 2004;186(3):595-600.", ""]],cat:'Meios e antibióticos',n:'Meio LB (Lysogeny broth)',v:1000,
+ d:'Meio rico padrão para E. coli. Formulação Miller.',
+ c:[['Triptona',10,'g','1 %'],['Extrato de levedura',5,'g','0,5 %'],['NaCl',10,'g','1 %'],[AGUA,0,'fill','']],
+ st:['Dissolva tudo em água.','Ajuste o pH para 7,0 com NaOH, se o protocolo pedir.','Autoclave a 121 °C por 20 minutos.','Deixe esfriar abaixo de 50 °C antes de acrescentar o antibiótico.'],
+ nt:'Para placas, acrescente ágar bacteriológico a 15 g/L antes de autoclavar. Na formulação Lennox, o NaCl cai para 5 g/L. O meio estéril dura meses à temperatura ambiente; descarte se ficar turvo.'},
+
+{id:'soc',rf:[["Hanahan D. Studies on transformation of Escherichia coli with plasmids. J Mol Biol. 1983;166(4):557-580.", "10.1016/S0022-2836(83)80284-8"]],cat:'Meios e antibióticos',n:'Meio SOC',v:100,
+ d:'Meio de recuperação depois da transformação. Aumenta bastante a eficiência.',
+ c:[['Triptona',2,'g','2 %'],['Extrato de levedura',0.5,'g','0,5 %'],['NaCl 5 M',0.2,'mL','10 mM'],['KCl 1 M',0.25,'mL','2,5 mM'],['MgCl₂ 1 M',1,'mL','10 mM'],['MgSO₄ 1 M',1,'mL','10 mM'],['Glicose 1 M (estéril)',2,'mL','20 mM'],[AGUA,0,'fill','']],
+ st:['Dissolva a triptona, o extrato de levedura, o NaCl e o KCl em água e complete quase todo o volume.','Autoclave e deixe esfriar.','Acrescente os sais de magnésio e a glicose já esterilizados por filtração.','Divida em alíquotas e guarde a -20 °C.'],
+ nt:'A glicose não vai para a autoclave: ela carameliza. Esterilize por filtração em 0,22 µm e acrescente depois.'},
+
+{id:'tb',rf:[["Tartof KD, Hobbs CA. Improved media for growing plasmid and cosmid clones. Focus (Bethesda Research Laboratories). 1987;9:12.", ""], ["Green MR, Sambrook J. Molecular Cloning. 4ª ed. CSHL Press; 2012. Apêndice 2.", ""]],cat:'Meios e antibióticos',n:'Meio Terrific Broth (TB)',v:1000,
+ d:'Meio tamponado de alta densidade, para expressão de proteína recombinante.',
+ c:[['Triptona',12,'g','1,2 %'],['Extrato de levedura',24,'g','2,4 %'],['Glicerol',4,'mL','0,4 %'],['KH₂PO₄',2.31,'g','17 mM'],['K₂HPO₄',12.54,'g','72 mM'],[AGUA,0,'fill','']],
+ st:['Dissolva a triptona, o extrato de levedura e o glicerol em 900 mL de água e autoclave.','Dissolva os fosfatos em 100 mL de água e autoclave à parte.','Misture os dois já frios.'],
+ nt:'Os fosfatos vão separados para não precipitar na autoclave. O TB chega a uma densidade óptica várias vezes maior que o LB, então aumente a aeração: frasco com no máximo um quinto do volume e agitação forte.'},
+
+{id:'atb',rf:[["Green MR, Sambrook J. Molecular Cloning. 4ª ed. CSHL Press; 2012. Apêndice 1, tabela de antibióticos.", ""]],cat:'Meios e antibióticos',n:'Antibióticos: estoque e uso',type:'atb',kw:'ampicilina carbenicilina canamicina cloranfenicol tetraciclina espectinomicina estreptomicina gentamicina seleção resistência',
+ d:'Estoques 1000x. Use 1 µL de estoque para cada 1 mL de meio.',
+ st:['Pese o antibiótico e dissolva no solvente indicado.','Para os aquosos, esterilize por filtração em 0,22 µm. Não autoclave.','Divida em alíquotas e guarde a -20 °C, protegido da luz.','Acrescente ao meio só depois que ele esfriar abaixo de 50 °C.'],
+ nt:'Placas com ampicilina duram cerca de um mês a 4 °C; com o tempo, a β-lactamase das colônias degrada o antibiótico ao redor e aparecem satélites. Carbenicilina é mais estável que ampicilina e dá menos satélites.'},
+
+{id:'iptg',rf:[["Green MR, Sambrook J. Molecular Cloning. 4ª ed. CSHL Press; 2012. Cap. 1 e Apêndice 1.", ""]],cat:'Meios e antibióticos',n:'IPTG e X-gal',v:10,
+ d:'Indução do promotor lac e triagem de colônias azul e branca.',
+ c:[['IPTG (MM 238,3)',2.383,'g','1 M'],[AGUA,0,'fill','']],
+ st:['Dissolva o IPTG em água, esterilize por filtração em 0,22 µm e guarde a -20 °C em alíquotas.','Para indução, use de 0,1 a 1 mM no meio: 100 a 1000 µL do estoque 1 M por litro.','X-gal é preparado à parte, a 20 mg/mL em dimetilformamida, e guardado a -20 °C em frasco âmbar.'],
+ nt:'Triagem azul e branca: espalhe 40 µL de X-gal 20 mg/mL e 4 µL de IPTG 1 M na placa e deixe secar antes de plaquear. Para expressão, induza em densidade óptica a 600 nm entre 0,4 e 0,8.',
+ hz:'Dimetilformamida é tóxica e atravessa a luva de látex. Use luva de nitrila e capela.'},
+
+{id:'stock',rf:[["Green MR, Sambrook J. Molecular Cloning. 4ª ed. CSHL Press; 2012. Apêndice 1, soluções estoque.", ""]],cat:'Soluções estoque',n:'Soluções estoque comuns',type:'stock',kw:'Tris-HCl EDTA NaCl MgCl2 CaCl2 SDS APS DTT imidazol IPTG molaridade pH',
+ d:'As soluções que aparecem em quase todo protocolo. Quantidades para o volume escolhido.',
+ st:['Pese, dissolva em cerca de 80 % do volume e complete depois de ajustar o pH.','Autoclave o que for aquoso e termoestável. SDS, APS, DTT, PMSF e antibióticos não vão para a autoclave: esterilize por filtração.','Rotule com o nome, a concentração, a data e quem preparou.'],
+ nt:'O EDTA dissódico só dissolve quando o pH chega perto de 8: vá acrescentando NaOH sólido ou 10 M aos poucos, sob agitação, e a solução clareia de uma vez. APS 10 % e DTT 1 M são preparados na hora ou guardados em alíquotas a -20 °C. PMSF em solução aquosa tem meia-vida de minutos: acrescente ao tampão imediatamente antes de usar.'},
+
+{id:'imac',rf:[["Porath J, Carlsson J, Olsson I, Belfrage G. Metal chelate affinity chromatography, a new approach to protein fractionation. Nature. 1975;258(5536):598-599.", "10.1038/258598a0"], ["Hochuli E, Döbeli H, Schacher A. New metal chelate adsorbent selective for proteins and peptides containing neighbouring histidine residues. J Chromatogr. 1987;411:177-184.", ""]],cat:'Purificação de proteínas',n:'Tampões para IMAC (cauda de histidina)',type:'imac',kw:'imidazol níquel Ni-NTA his-tag fosfato NaCl lise lavagem eluição lisozima DNase coluna resina',
+ d:'Lise, lavagem e eluição em resina de níquel. Base de fosfato ou Tris com sal alto.',
+ st:['Prepare um tampão base e divida em três partes, acrescentando o imidazol de cada etapa.','Ajuste o pH depois de acrescentar o imidazol: ele é básico e desloca o pH.','Filtre e gele antes de usar.','No tampão de lise, acrescente na hora: lisozima a 1 mg/mL, DNase I a 10 µg/mL e inibidor de protease.'],
+ nt:'O imidazol a 10 mM na lise reduz a ligação inespecífica sem tirar a proteína. Se houver muito contaminante, suba a lavagem para 40 mM. Se a proteína sair já na lavagem, baixe para 20 mM. Nunca use agente redutor acima de 1 mM de DTT na resina de níquel: use TCEP ou β-mercaptoetanol a 5 mM.',
+ hz:'Imidazol é irritante. O níquel é sensibilizante: evite contato com a pele.'},
+
+{id:'pbs',rf:[["Green MR, Sambrook J. Molecular Cloning. 4ª ed. CSHL Press; 2012. Apêndice 1.", ""]],cat:'Purificação de proteínas',n:'PBS 10x',v:1000,
+ d:'Tampão fosfato-salino. Diluído a 1x fica em pH 7,4.',
+ c:[['NaCl',80,'g','1,37 M'],['KCl',2,'g','27 mM'],['Na₂HPO₄',14.4,'g','100 mM'],['KH₂PO₄',2.4,'g','18 mM'],[AGUA,0,'fill','']],
+ st:['Dissolva os sais em 800 mL de água.','Ajuste o pH do estoque para 7,4 com HCl.','Complete o volume e autoclave.'],
+ nt:'Diluído a 1x, o pH fica em 7,4. O estoque 10x precipita no frio: guarde à temperatura ambiente. Para PBS-T, acrescente Tween 20 a 0,05 ou 0,1 % no tampão já a 1x.'},
+
+{id:'tbs',rf:[["Green MR, Sambrook J. Molecular Cloning. 4ª ed. CSHL Press; 2012. Apêndice 1.", ""]],cat:'Purificação de proteínas',n:'TBS 10x e TBS-T',v:1000,
+ d:'Tampão Tris-salino para western blot. Preferido quando há fosfatase ou anticorpo sensível a fosfato.',
+ c:[['Tris base',24.2,'g','200 mM'],['NaCl',80,'g','1,37 M'],[AGUA,0,'fill','']],
+ st:['Dissolva em 800 mL de água.','Ajuste o pH para 7,6 com HCl concentrado.','Complete o volume.'],
+ nt:'Para TBS-T, acrescente 1 mL de Tween 20 por litro de TBS 1x, o que dá 0,1 %. Solução de bloqueio: leite em pó desnatado a 5 % ou BSA a 3 % em TBS-T.'},
+
+{id:'comp',rf:[["Mandel M, Higa A. Calcium-dependent bacteriophage DNA infection. J Mol Biol. 1970;53(1):159-162.", ""], ["Cohen SN, Chang ACY, Hsu L. Nonchromosomal antibiotic resistance in bacteria: genetic transformation of Escherichia coli by R-factor DNA. Proc Natl Acad Sci USA. 1972;69(8):2110-2114.", "10.1073/pnas.69.8.2110"], ["Hanahan D. J Mol Biol. 1983;166(4):557-580.", "10.1016/S0022-2836(83)80284-8"]],cat:'Transformação e plasmídeo',n:'Células competentes por CaCl₂',v:100,
+ d:'Método do cloreto de cálcio. Eficiência em torno de 10⁶ a 10⁷ colônias por µg.',
+ c:[['CaCl₂ 1 M',6,'mL','60 mM'],['Glicerol 100 %',15,'mL','15 %'],[AGUA,0,'fill','']],
+ st:['Cresça a cultura em LB até densidade óptica a 600 nm entre 0,35 e 0,4. Não passe disso.','Gele a cultura por 10 minutos e centrifugue a 4 °C.','Ressuspenda o sedimento com cuidado em metade do volume de solução gelada e deixe 30 minutos no gelo.','Centrifugue de novo e ressuspenda em um décimo do volume.','Divida em alíquotas de 50 ou 100 µL, congele em nitrogênio líquido e guarde a -80 °C.'],
+ nt:'Choque térmico: 50 µL de células com 1 a 5 µL de ligação, 30 minutos no gelo, 45 segundos a 42 °C, 2 minutos no gelo, 950 µL de SOC e 1 hora a 37 °C sob agitação. Para ampicilina, 30 minutos de recuperação já bastam; para canamicina e cloranfenicol, use a hora inteira.',
+ hz:'Nitrogênio líquido causa queimadura por frio. Use luva criogênica e óculos.'},
+
+{id:'mini',rf:[["Birnboim HC, Doly J. A rapid alkaline extraction procedure for screening recombinant plasmid DNA. Nucleic Acids Res. 1979;7(6):1513-1523.", "10.1093/nar/7.6.1513"]],cat:'Transformação e plasmídeo',n:'Soluções de miniprep caseira',type:'mini',kw:'NaOH SDS acetato de potássio RNase EDTA Tris plasmídeo lise alcalina P1 P2 P3 isopropanol sílica',
+ d:'Lise alcalina. As três soluções clássicas P1, P2 e P3.',
+ st:['Sedimente de 1,5 a 3 mL de cultura crescida durante a noite e descarte o sobrenadante.','Ressuspenda em 250 µL de P1 até não restar nenhum grumo.','Acrescente 250 µL de P2, inverta de 4 a 6 vezes e espere no máximo 5 minutos. A suspensão fica límpida e viscosa.','Acrescente 350 µL de P3, inverta na hora e centrifugue 10 minutos na velocidade máxima.','Transfira o sobrenadante e precipite com 0,7 volume de isopropanol, ou siga para a coluna de sílica.'],
+ nt:'Não passe de 5 minutos na etapa alcalina nem agite no vórtex: o DNA genômico se fragmenta e contamina o plasmídeo. A RNase A vai na P1 e a solução fica a 4 °C depois disso.',
+ hz:'NaOH 200 mM é corrosivo e ataca os olhos. Use óculos.'}
+];
+
+const CAP={'0.75':{r:3.5,s:1.1},'1.0':{r:4.5,s:1.4},'1.5':{r:6.8,s:2.1}};
+const ATB=[['Ampicilina',100,'água','100 µg/mL'],['Carbenicilina',100,'água','100 µg/mL'],['Canamicina',50,'água','50 µg/mL'],['Cloranfenicol',34,'etanol 100 %','34 µg/mL'],['Tetraciclina',12.5,'etanol 70 %','12,5 µg/mL'],['Espectinomicina',50,'água','50 µg/mL'],['Estreptomicina',50,'água','50 µg/mL'],['Gentamicina',10,'água','10 µg/mL']];
+const STOCK=[['Tris-HCl 1 M pH 8,0','Tris base',121.14,'Ajuste o pH com HCl concentrado. Meça o pH já na temperatura de uso.'],['EDTA 0,5 M pH 8,0','EDTA dissódico di-hidratado',186.12,'Só dissolve em pH 8: acrescente NaOH aos poucos.'],['NaCl 5 M','NaCl',58.44,'Autoclave.'],['MgCl₂ 1 M','MgCl₂ hexa-hidratado',203.30,'Higroscópico: feche bem o frasco.'],['CaCl₂ 1 M','CaCl₂ di-hidratado',147.01,'Esterilize por filtração.'],['SDS 10 %','SDS',0,'Dissolva a 37 °C. Não autoclave e não gele.'],['APS 10 %','Persulfato de amônio',0,'Prepare na hora ou guarde a -20 °C.'],['DTT 1 M','DTT',154.25,'Em acetato de sódio 10 mM pH 5,2. Guarde a -20 °C.'],['Imidazol 2 M pH 8,0','Imidazol',68.08,'Ajuste o pH com HCl.'],['IPTG 1 M','IPTG',238.30,'Esterilize por filtração.']];
+const IMAC=[['Lise',10,'Com lisozima, DNase e inibidor de protease'],['Lavagem',20,'Suba para 40 mM se houver contaminante'],['Lavagem forte',40,'Opcional, antes da eluição'],['Eluição',250,'Pode ir a 500 mM se a proteína não sair']];
+const MINI=[['P1 (ressuspensão)','Tris-HCl 50 mM pH 8,0, EDTA 10 mM, RNase A 100 µg/mL','Guarde a 4 °C depois de acrescentar a RNase'],['P2 (lise)','NaOH 200 mM, SDS 1 %','Prepare na hora. Feche o frasco: absorve gás carbônico'],['P3 (neutralização)','Acetato de potássio 3 M pH 5,5','Use gelado']];
+const AG=[[0.5,'1 a 30 kb'],[0.7,'0,8 a 12 kb'],[1.0,'0,5 a 10 kb'],[1.2,'0,4 a 7 kb'],[1.5,'0,2 a 3 kb'],[2.0,'0,05 a 2 kb']];
+const MM=[['Tris base',121.14],['Tris-HCl',157.60],['Glicina',75.07],['NaCl',58.44],['KCl',74.55],['SDS',288.38],['EDTA·2Na·2H₂O',372.24],['Imidazol',68.08],['IPTG',238.30],['DTT',154.25],['Ureia',60.06],['Glicerol',92.09],['MgCl₂·6H₂O',203.30],['CaCl₂·2H₂O',147.01],['Na₂HPO₄',141.96],['KH₂PO₄',136.09],['HEPES',238.30],['Acetato de potássio',98.14],['Sacarose',342.30],['Glicose',180.16],['Ácido bórico',61.83],['Guanidina·HCl',95.53]];
+
+const SVD={atb:'10',stock:'100',imac:'500'};
+let S={id:'gel',vol:{},gel:{res:'12',st:'5',th:'1.0',n:'2'},ag:{p:'1.0',v:'50'},sv:{}};
+try{const o=JSON.parse(localStorage.getItem('prot-v1'));if(o&&typeof o==='object'&&R.some(r=>r.id===o.id))S=Object.assign(S,o,{gel:Object.assign(S.gel,o.gel),ag:Object.assign(S.ag,o.ag),sv:Object.assign({},o.sv)})}catch(e){}
+const save=()=>{try{localStorage.setItem('prot-v1',JSON.stringify(S))}catch(e){}};
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)};
+const rec=()=>R.find(r=>r.id===S.id)||R[0];
+const PDFC=[[123,74,51],[58,34,23],[121,96,79],[164,73,42]];
+let pal='claro';
+try{const p=localStorage.getItem('prot-pal');if(p==='escuro'||p==='claro')pal=p}catch(e){}
+const setPal=p=>{pal=p==='escuro'?'escuro':'claro';document.documentElement.setAttribute('data-pal',pal);
+  document.querySelectorAll('#pal button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pal));
+  try{localStorage.setItem('prot-pal',pal)}catch(e){}};
+const vol=r=>{const v=P(S.vol[r.id]);return v>0?v:r.v};
+const sv=()=>{const v=P(S.sv[S.id]);return v>0?v:P(SVD[S.id])||100};
+const qty=(q,u,k)=>{const v=q*k;if(u==='g')return v<0.001?sig(v*1e6)+' µg':v<1?sig(v*1000)+' mg':sig(v)+' g';if(u==='mL')return v<1?sig(v*1000)+' µL':v>=1000?sig(v/1000)+' L':sig(v)+' mL';return sig(v)+' '+u};
+
+function rows(){
+  const r=rec();
+  if(r.type==='gel'){
+    const g=S.gel,n=Math.max(1,P(g.n)||1),cap=CAP[g.th]||CAP['1.0'],pr=P(g.res),ps=P(g.st);
+    const vr=Math.ceil(cap.r*n*1.15*2)/2,vs=Math.ceil(cap.s*n*1.2*2)/2;
+    const mk=(V,pc,tris,tn,tem)=>{const ac=pc/30*V;return{V,rows:[[AGUA,V-ac-tris-V/100-V/100-tem,'mL',''],['Acrilamida/bis 30 % (29:1)',ac,'mL',sig(pc)+' %'],[tn,tris,'mL',''],['SDS 10 %',V/100,'mL','0,1 %'],['APS 10 %',V/100,'mL','0,1 %'],['TEMED',tem,'mL','']]}};
+    const A=mk(vr,pr>0?pr:12,vr/4,'Tris-HCl 1,5 M pH 8,8',(pr<10?0.0008:0.0004)*vr);
+    const B=mk(vs,ps>0?ps:5,vs/8,'Tris-HCl 1,0 M pH 6,8',0.001*vs);
+    return{groups:[{t:`Gel de resolução ${sig(pr)} % — ${sig(vr)} mL`,r:A.rows},{t:`Gel de empilhamento ${sig(ps)} % — ${sig(vs)} mL`,r:B.rows}],k:1};
+  }
+  if(r.type==='agarose'){
+    const v=P(S.ag.v)||50,p=P(S.ag.p)||1;
+    return{groups:[{t:`Gel de ${sig(p)} % — ${sig(v)} mL`,r:[['Agarose',v*p/100,'g',sig(p)+' %'],['Tampão TAE ou TBE 1x',v,'mL',''],['Corante de DNA',v/10000,'mL','1 gota por 50 mL']]}],k:1,noteT:'Faixa de separação',
+      note:'Faixa de separação em '+sig(p)+' %: '+(AG.reduce((a,b)=>Math.abs(b[0]-p)<Math.abs(a[0]-p)?b:a)[1])+'.'};
+  }
+  if(r.type==='atb'){const v=sv();
+    return{table:['Antibiótico','Pesar para '+sig(v)+' mL','Estoque 1000x','Solvente','Uso'],
+      data:ATB.map(([n,c,s,w])=>[n,qty(c*v/1000,'g',1),sig(c)+' mg/mL',s,w])};}
+  if(r.type==='stock'){const v=sv();
+    return{table:['Solução','Pesar para '+sig(v)+' mL','Observação'],
+      data:STOCK.map(([n,re,mm,ob])=>{let q;if(/SDS 10|APS 10/.test(n))q=qty(v*0.1,'g',1);else{const c=/0,5 M/.test(n)?0.5:/2 M/.test(n)?2:1;q=qty(c*v/1000*mm,'g',1)}return[n+'<span class="sub">'+esc(re)+'</span>',q,ob]})};}
+  if(r.type==='imac'){const v=sv();
+    return{table:['Etapa','Imidazol','Estoque 2 M para '+sig(v)+' mL','Observação'],
+      data:IMAC.map(([n,im,ob])=>[n,sig(im)+' mM',qty(im*v/2000,'mL',1),ob]),noteT:'Tampão base',
+      note:'Base comum a todos: fosfato de sódio 50 mM pH 8,0 (ou Tris-HCl 50 mM pH 8,0) e NaCl 300 mM. Para '+sig(v)+' mL: '+qty(0.3*v/1000*58.44,'g',1)+' de NaCl.'};}
+  if(r.type==='mini')return{table:['Solução','Composição','Observação'],data:MINI,plain:1};
+  const k=vol(r)/r.v,fill=r.c.find(c=>c[2]==='fill');
+  const rs=r.c.filter(c=>c[2]!=='fill').map(([n,q,u,c])=>[n,qty(q,u,k),c]);
+  if(fill)rs.push([AGUA,'até '+qty(vol(r),'mL',1),'',1]);
+  return{table:['Componente','Quantidade','Concentração final'],data:rs};
+}
+
+function scale(){
+  const r=rec(),h=[];
+  const f=(l,id,val,w)=>`<label class="f"><span>${l}</span><input class="n ${w||'vv'}" id="${id}" inputmode="decimal" value="${esc(val)}"></label>`;
+  if(r.type==='gel'){
+    h.push(f('Resolução (%)','gRes',S.gel.res),f('Empilhamento (%)','gSt',S.gel.st));
+    h.push(`<label class="f"><span>Espessura</span><select class="ss" id="gTh">${['0.75','1.0','1.5'].map(v=>`<option value="${v}"${S.gel.th===v?' selected':''}>${v.replace('.',',')} mm</option>`).join('')}</select></label>`);
+    h.push(f('Nº de géis','gN',S.gel.n));
+  }else if(r.type==='agarose'){
+    h.push(`<label class="f"><span>Agarose (%)</span><select class="ss" id="aP">${AG.map(([p,fx])=>`<option value="${p}"${P(S.ag.p)===p?' selected':''}>${sig(p)} % — ${fx}</option>`).join('')}</select></label>`,f('Volume (mL)','aV',S.ag.v));
+  }else if(r.type&&r.type!=='mini'){
+    h.push(f(r.type==='imac'?'Volume de cada tampão (mL)':'Volume de cada solução (mL)','sV',S.sv[S.id]??SVD[S.id],'ss'),`<div class="pre">${[10,50,100,500].map(v=>`<button data-sv="${v}" aria-pressed="${sv()===v}">${v} mL</button>`).join('')}</div>`);
+  }else if(!r.type){
+    h.push(f('Preparar (mL)','rV',S.vol[r.id]??r.v,'ss'),`<div class="pre">${[10,50,100,250,500,1000].map(v=>`<button data-v="${v}" aria-pressed="${vol(r)===v}">${v>=1000?'1 L':v+' mL'}</button>`).join('')}</div>`);
+  }
+  $('scale').innerHTML=h.join('');$('scale').style.display=h.length?'':'none';
+}
+
+function render(){
+  const r=rec();
+  $('rN').textContent=r.n;$('rD').textContent=r.d;
+  document.querySelectorAll('.nav button[data-id]').forEach(b=>b.setAttribute('aria-current',b.dataset.id===r.id));
+  scale();
+  const o=rows(),tb=$('comp'),th=document.querySelector('.ct thead tr');
+  let rn=0;
+  const TK='<td class="tk"><span class="tick" aria-hidden="true"></span></td>';
+  const line=(cells,cls)=>{const a=rn++%2?' alt':'';return `<tr class="dat${a}${cls||''}" tabindex="0" role="button" aria-pressed="false">${TK}${cells}</tr>`};
+  if(o.groups){th.innerHTML='<th class="tk"></th><th>Componente</th><th class="r">Volume</th><th class="r">Concentração final</th>';
+    tb.innerHTML=o.groups.map(g=>{rn=0;return `<tr class="grp"><td colspan="4"><h3>${esc(g.t)}</h3></td></tr>`+g.r.map(([n,q,u,c],i)=>line(`<td>${esc(n)}</td><td class="q">${esc(qty(q,u,1))}</td><td class="c">${esc(c)}</td>`,i===0?' fill':'')).join('')}).join('');
+  }else{th.innerHTML='<th class="tk"></th>'+o.table.map((t,i)=>`<th${i?' class="r"':''}>${esc(t)}</th>`).join('');
+    tb.innerHTML=o.data.map(row=>line(row.slice(0,o.table.length).map((v,i)=>i===0?`<td>${v===AGUA||/<span/.test(v)?v:esc(v)}</td>`:`<td class="${i===1?(o.plain?'m':'q'):'c'}">${esc(v)}</td>`).join(''),row[3]?' fill':'')).join('');
+  }
+  marks();
+  $('steps').innerHTML=(r.st||[]).map(s=>`<li>${esc(s)}</li>`).join('');
+  $('side').innerHTML=(o.note?`<div class="box"><b>${esc(o.noteT||'Observação')}</b><br>${esc(o.note)}</div>`:'')+(r.nt?`<div class="box"><b>Notas</b><br>${esc(r.nt)}</div>`:'')+(r.hz?`<div class="box haz"><b>Segurança</b><br>${esc(r.hz)}</div>`:'')+(r.rf?`<div class="box ref"><b>Referências</b><ol>${r.rf.map(([t,d])=>`<li>${esc(t)}${d?` <a href="https://doi.org/${encodeURIComponent(d)}" target="_blank" rel="noopener">doi:${esc(d)}</a>`:''}</li>`).join('')}</ol></div>`:'');
+  save();
+}
+
+function list(f){
+  const t=(f||'').toLowerCase().trim();
+  const nrm=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const hit=r=>!t||nrm([r.n,r.cat,r.d,r.kw||'',r.nt||'',...(r.c||[]).map(c=>c[0])].join(' ')).includes(nrm(t));
+  const sel=R.filter(hit),cats=[...new Set(sel.map(r=>r.cat))];
+  $('list').innerHTML=sel.length?cats.map(c=>`<p class="cat">${esc(c)}</p><ul>${sel.filter(r=>r.cat===c).map(r=>`<li><button data-id="${r.id}" aria-current="${r.id===S.id}">${esc(r.n)}</button></li>`).join('')}</ul>`).join(''):'<p class="none">Nada encontrado. Tente o nome de um reagente, como glicina ou imidazol.</p>';
+}
+
+const marks=()=>{const n=document.querySelectorAll('.ct tr.done').length;$('tkBar').hidden=!n;$('tkN').textContent=n+(n===1?' linha marcada':' linhas marcadas')};
+const toggle=tr=>{if(!tr||!tr.classList.contains('dat'))return;const on=tr.classList.toggle('done');tr.setAttribute('aria-pressed',on);marks()};
+$('comp').addEventListener('click',e=>toggle(e.target.closest('tr')));
+$('comp').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle(e.target.closest('tr'))}});
+$('tkClr').addEventListener('click',()=>{document.querySelectorAll('.ct tr.done').forEach(tr=>{tr.classList.remove('done');tr.setAttribute('aria-pressed','false')});marks()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;S.id=b.dataset.id;render()});
+$('q').addEventListener('input',e=>list(e.target.value));
+$('scale').addEventListener('input',e=>{const t=e.target,id=t.id;
+  if(id==='rV')S.vol[S.id]=t.value;else if(id==='gRes')S.gel.res=t.value;else if(id==='gSt')S.gel.st=t.value;else if(id==='gN')S.gel.n=t.value;else if(id==='aV')S.ag.v=t.value;else if(id==='sV')S.sv[S.id]=t.value;else return;
+  const keep=document.activeElement&&document.activeElement.id,pos=document.activeElement&&document.activeElement.selectionStart;
+  render();const el=keep&&$(keep);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(_){}}});
+$('scale').addEventListener('change',e=>{const t=e.target;if(t.id==='gTh')S.gel.th=t.value;else if(t.id==='aP')S.ag.p=t.value;else return;render()});
+$('scale').addEventListener('click',e=>{const b=e.target.closest('button[data-v],button[data-sv]');if(!b)return;if(b.dataset.v)S.vol[S.id]=b.dataset.v;else S.sv[S.id]=b.dataset.sv;render()});
+
+const txt=()=>{const r=rec(),o=rows(),L=[r.n,r.d,''];
+  if(o.groups)o.groups.forEach(g=>{L.push(g.t);g.r.forEach(([n,q,u,c])=>L.push(`  ${n}: ${qty(q,u,1)}${c?'  ('+c+')':''}`));L.push('')});
+  else{o.data.forEach(row=>L.push(`  ${String(row[0]).replace(/<[^>]+>/g,' — ')}: ${row[1]}${row[2]?'  ('+row[2]+')':''}`));L.push('')}
+  if(o.note)L.push(o.note,'');
+  L.push('Preparo:');(r.st||[]).forEach((s,i)=>L.push(`  ${i+1}. ${s}`));
+  if(r.nt)L.push('','Notas: '+r.nt);if(r.hz)L.push('','Segurança: '+r.hz);
+  if(r.rf){L.push('','Referências:');r.rf.forEach(([t,d])=>L.push('  - '+t+(d?' doi:'+d:'')))}
+  return L.join('\n')};
+const dlP=(window.claude&&window.claude.use)?Promise.resolve(window.claude.use('downloads')).catch(()=>null):Promise.resolve(null);
+const saveFile=async(name,data,type)=>{if(!(window.claude&&window.claude.use)){const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type}));const l=document.createElement('a');l.href=u;l.download=name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Arquivo salvo: '+name);return}
+  const d=await dlP;if(!d){toast('Download indisponível aqui. Abra a página no navegador.');return}
+  try{await d.save({filename:name,data})}catch(e){if(e&&e.code!=='declined')toast('Não foi possível salvar o arquivo.')}};
+const slug=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').toLowerCase().slice(0,40);
+$('bCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(txt());toast('Receita copiada')}catch(e){toast('Não foi possível copiar.')}});
+$('bCsv').addEventListener('click',()=>{const r=rec(),o=rows(),q=s=>'"'+String(s).replace(/<[^>]+>/g,' - ').replace(/"/g,'""')+'"',L=[q(r.n)];
+  if(o.groups)o.groups.forEach(g=>{L.push('',q(g.t),['Componente','Volume','Concentração'].map(q).join(';'));g.r.forEach(([n,x,u,c])=>L.push([q(n),q(qty(x,u,1)),q(c)].join(';')))});
+  else{L.push('',o.table.map(q).join(';'));o.data.forEach(row=>L.push(row.slice(0,o.table.length).map(q).join(';')))}
+  saveFile('protocolo-'+slug(r.n)+'.csv','﻿'+L.join('\r\n'),'text/csv;charset=utf-8')});
+let jsP=null;
+$('bPdf').addEventListener('click',async()=>{
+  let J;try{J=jsP||(jsP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=()=>res(window.jspdf.jsPDF);s.onerror=()=>{jsP=null;rej()};document.head.appendChild(s)}));J=await J}catch(e){toast('Não foi possível carregar o gerador de PDF.');return}
+  const r=rec(),o=rows(),d=new J({unit:'mm',format:'a4'}),br=PDFC[0],ink=PDFC[1],mute=PDFC[2],rust=PDFC[3];
+  const cl=s=>String(s??'').replace(/<[^>]+>/g,' - ').replace(/[—–]/g,'-').replace(/[\u00b5\u03bc]/g,'u').replace(/[β₂₃₄]/g,m=>({'β':'beta','₂':'2','₃':'3','₄':'4'}[m])).replace(/[^\x20-\xff]/g,'');
+  const tx=(t,x,y,o2={})=>{d.setFont('helvetica',o2.b?'bold':'normal');d.setFontSize(o2.s||9.5);d.setTextColor(...(o2.c||ink));d.text(cl(t),x,y,o2.a?{align:o2.a}:o2.w?{maxWidth:o2.w}:undefined)};
+  const wrap=(t,x,y,w,s=9.5,c=ink)=>{d.setFont('helvetica','normal');d.setFontSize(s);d.setTextColor(...c);const ls=d.splitTextToSize(cl(t),w);d.text(ls,x,y);return y+ls.length*(s*.45)};
+  let y=18;tx(r.n,15,y,{s:16,b:1});y+=6;y=wrap(r.d,15,y,180,9.5,mute)+4;
+  const line=()=>{d.setDrawColor(...mute);d.setLineWidth(.2);d.line(15,y,195,y);y+=4.5};
+  const POS={3:[[15,'l'],[100,'r'],[195,'r']],4:[[15,'l'],[72,'r'],[110,'l'],[195,'r']],5:[[15,'l'],[62,'r'],[96,'r'],[118,'l'],[195,'r']]};
+  const block=(head,data)=>{
+    const wide=data.some(r=>String(r[1]||'').length>16);
+    if(y>262){d.addPage();y=20}
+    if(wide){data.forEach(row=>{if(y>272){d.addPage();y=20}tx(row[0],15,y,{s:10,b:1});y+=4.4;y=wrap(row.slice(1).filter(Boolean).join('  |  '),19,y,176,9,mute)+2.6});y+=1;return}
+    const p=POS[Math.min(5,Math.max(3,head.length))];
+    head.forEach((h,i)=>p[i]&&tx(h,p[i][0],y,{s:8.5,b:1,c:mute,a:p[i][1]==='r'?'right':''}));y+=1.5;line();
+    data.forEach(row=>{if(y>280){d.addPage();y=20}row.forEach((v,i)=>{if(!p[i]||!v)return;tx(v,p[i][0],y,{s:i===1?10:8.8,b:i===1,c:i>1?mute:ink,a:p[i][1]==='r'?'right':''})});y+=5.6});y+=3};
+  if(o.groups)o.groups.forEach(g=>{if(y>255){d.addPage();y=20}tx(g.t,15,y,{s:11.5,b:1,c:br});y+=5;block(['Componente','Volume','Concentração'],g.r.map(([n,q,u,c])=>[n,qty(q,u,1),c]))});
+  else block(o.table,o.data.map(row=>o.table.map((_,i)=>String(row[i]??'').replace(/<span class="sub">/,' - ').replace(/<[^>]*>/g,''))));
+  if(o.note){y=wrap(o.note,15,y,180,9,mute)+4}
+  if(y>250){d.addPage();y=20}
+  tx('Preparo',15,y,{s:12,b:1});y+=5.5;
+  (r.st||[]).forEach((s,i)=>{if(y>278){d.addPage();y=20}y=wrap((i+1)+'. '+s,15,y,180)+2.2});
+  if(r.nt){y+=3;if(y>262){d.addPage();y=20}tx('Notas',15,y,{s:11,b:1});y+=5;y=wrap(r.nt,15,y,180,9,mute)+3}
+  if(r.hz){y+=2;if(y>266){d.addPage();y=20}tx('Segurança',15,y,{s:11,b:1,c:rust});y+=5;y=wrap(r.hz,15,y,180,9,rust)}
+  if(r.rf){y+=4;if(y>258){d.addPage();y=20}tx('Referências',15,y,{s:11,b:1});y+=5;r.rf.forEach(([t,dd],i)=>{if(y>278){d.addPage();y=20}y=wrap((i+1)+'. '+t+(dd?'  doi:'+dd:''),15,y,180,8,mute)+1.8})}
+  d.setFontSize(8);d.setTextColor(...mute);d.text('CodeXBioinfo - Protocolos de bancada - github.com/CodeXBioinfo',15,290);
+  saveFile('protocolo-'+slug(r.n)+'.pdf',d.output('blob'),'application/pdf');
+});
+
+$('pal').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)setPal(b.dataset.p)});
+$('cR').innerHTML='<option value="">—</option>'+MM.map(([n,m])=>`<option value="${m}">${esc(n)}</option>`).join('');
+$('cR').addEventListener('change',e=>{if(e.target.value){$('cM').value=String(e.target.value).replace('.',',');calcM()}});
+const calcM=()=>{const m=P($('cM').value),c=P($('cC').value)*P($('cU').value),v=P($('cV').value);const g=m*c*v/1000;$('cO').textContent=g>0?(g<0.001?sig(g*1e6)+' µg':g<1?sig(g*1000)+' mg':sig(g)+' g'):'—'};
+const calcD=()=>{const a=P($('d1').value),b=P($('d2').value),v=P($('dv').value);const x=a>0?b*v/a:NaN;
+  $('dO').textContent=x>0?(x<1?sig(x*1000)+' µL':sig(x)+' mL'):'—';
+  $('dE').textContent=x>0?`Complete com ${sig(v-x)} mL de água ou diluente. Fator de diluição: ${sig(a/b)}x.`:'As duas concentrações têm que estar na mesma unidade.'};
+const calcP=()=>{const t=$('pT').value,p=P($('pP').value),v=P($('pV').value),x=p*v/100;
+  $('pL').textContent=t==='m'?'Pese':'Meça';$('pO').textContent=x>0?(t==='m'?(x<1?sig(x*1000)+' mg':sig(x)+' g'):(x<1?sig(x*1000)+' µL':sig(x)+' mL')):'—'};
+['cM','cC','cV'].forEach(i=>$(i).addEventListener('input',calcM));$('cU').addEventListener('change',calcM);
+['d1','d2','dv'].forEach(i=>$(i).addEventListener('input',calcD));
+['pP','pV'].forEach(i=>$(i).addEventListener('input',calcP));$('pT').addEventListener('change',calcP);
+
+const MAM=[".................ooooooo.......","................ohhhhhhho......","...............ohhhhhhhhho.....","..............ohhbbbbbbbhho....",".......ooooooohssssobbbbbhho...",".....oohhhhhhhhsssssobbbbbho...","...oohhhhhhhhhssssssobobbbbo...","..ohhhhbbbbbbbssssssobbbbbbo.o.","..ohhbbbbbbbbbbsssssobbbbbbooto",".ohbbbbbbbbbbbbssssobbbbbbbooto","ohhbbbbbbbbbbbbbssobbbbbbbootto","ohbbbbbbbbbbbbbbbbbbbbbbbbooto.","obobbbbbbbbbbbbbbbbbbbttbbotto.",".oobbbbbbbbbbbbbbbboooottbtto..","...obbbbsssssssssbbbboobttto...","...obbbbsssssssssbbbboobbbo....","...obbbbossoooossobbboobbbo....","...obbbbosso.oossobbbo.obbbo...","...obbbbosso.oossobbbo..ooo....","....oooooooo.oooooooo.........."];
+const MC={o:"#2b1810",b:"#9c6640",h:"#be885c",s:"#74472c",t:"#fcf9f4"};
+$('mam').innerHTML=MAM.map((r,y)=>[...r].map((c,x)=>MC[c]?`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${MC[c]}"/>`:'').join('')).join('');
+setPal(pal);list('');render();calcM();calcD();calcP();
+}
+</script>
+</body>
+</html>
