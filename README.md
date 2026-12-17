@@ -1,6 +1,6 @@
 Protocolos de bancada
 
-Guia de receitas de laboratório que recalcula as quantidades para o volume que você vai preparar, por CodeXBioinfo.
+Guia de protocolos de laboratório que recalcula as quantidades para o volume que você vai preparar, por CodeXBioinfo.
 
 Versão online: https://codexbioinfo.github.io/ProtocolosBancada/
 
